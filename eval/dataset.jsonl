@@ -1,0 +1,26 @@
+{"id": "bairro", "question": "Em que bairro fica o estúdio?", "expected_answer": "Na Savassi, em Belo Horizonte (Rua Paraíba, 1317).", "relevant_ids": ["endereco", "sobre-o-studio"]}
+{"id": "domingo", "question": "Vocês abrem no domingo?", "expected_answer": "Não. Aos domingos o studio fica fechado.", "relevant_ids": ["horario-funcionamento"]}
+{"id": "falar", "question": "De que formas posso falar com o studio?", "expected_answer": "Pelo WhatsApp (31) 98026-3990, pelo chat do site com a Rubia, pelo Instagram @washingtontraineroficial ou presencialmente.", "relevant_ids": ["contato"]}
+{"id": "preco-diamante", "question": "Qual o valor da mensalidade do Plano Diamante?", "expected_answer": "Os valores são sob consulta; a equipe envia os preços pelo WhatsApp (31) 98026-3990.", "relevant_ids": ["valores"]}
+{"id": "aula-teste", "question": "Tem como fazer uma aula de teste sem pagar?", "expected_answer": "Sim, a aula experimental é gratuita, sem matrícula, e dura 50 minutos.", "relevant_ids": ["aula-experimental"]}
+{"id": "desmarcar", "question": "Preciso desmarcar o treino de amanhã, como faço?", "expected_answer": "Combine o cancelamento com a secretaria pelo WhatsApp (31) 98026-3990.", "relevant_ids": ["remarcar-cancelar"]}
+{"id": "nunca-treinei", "question": "Nunca pisei numa academia. Posso treinar aí?", "expected_answer": "Sim. A equipe procura entender o objetivo e a rotina para orientar a escolha da atividade.", "relevant_ids": ["iniciante"]}
+{"id": "dono", "question": "Quem é o dono do studio?", "expected_answer": "Washington Rubini Viglioni, professor e proprietário.", "relevant_ids": ["equipe"]}
+{"id": "turma-forza-plus", "question": "Quantas pessoas treinam junto no Forza Plus?", "expected_answer": "Turmas de até 4 alunos.", "relevant_ids": ["plano-forza-plus", "planos-musculacao"]}
+{"id": "premium-individual", "question": "O plano Premium é em grupo ou individual?", "expected_answer": "Individual: sessões 1:1.", "relevant_ids": ["plano-premium", "planos-musculacao", "musculacao"]}
+{"id": "tarde-barato", "question": "Existe opção mais em conta para quem treina no meio da tarde?", "expected_answer": "Sim, o Plano Econômico com Benefícios, com treinos às 14h e 15h.", "relevant_ids": ["plano-economico"]}
+{"id": "idosos", "question": "Tem algum programa para os meus pais, que já são idosos?", "expected_answer": "Sim, o Plano 60+, para pessoas com 60 anos ou mais, com 2 ou 3 treinos por semana.", "relevant_ids": ["plano-60-mais"]}
+{"id": "vita-premium", "question": "O que vem no Vita Premium?", "expected_answer": "3 treinos por semana com acompanhamento e 13 sessões de benefícios, como limpeza de pele, drenagem linfática, massagens, auriculoterapia, acupuntura e liberação miofascial.", "relevant_ids": ["plano-vita-premium"]}
+{"id": "so-massagem", "question": "Posso fazer só uma massagem, sem entrar na musculação?", "expected_answer": "Sim. Terapias e massagens podem ser contratadas sem plano de treino.", "relevant_ids": ["sessao-avulsa"]}
+{"id": "cavitacao-minimo", "question": "Qual o mínimo de sessões do pacote de cavitação?", "expected_answer": "No mínimo 4 sessões.", "relevant_ids": ["cavitacao"]}
+{"id": "guarda-dados", "question": "Até quando vocês ficam com as minhas informações?", "expected_answer": "Contatos sem interação há 12 meses e sem aula marcada são apagados; dados de alunos ficam enquanto durar o vínculo.", "relevant_ids": ["retencao-de-dados"]}
+{"id": "apagar-cadastro", "question": "Quero que apaguem meu cadastro. O que eu faço?", "expected_answer": "Envie mensagem pelo WhatsApp (31) 98026-3990 com nome e telefone, ou peça no estúdio; a exclusão é confirmada em até 15 dias.", "relevant_ids": ["excluir-dados"]}
+{"id": "a-distancia", "question": "Moro em outra cidade. Consigo treinar com vocês à distância?", "expected_answer": "Sim, há treinamento online com orientação profissional.", "relevant_ids": ["treino-online"]}
+{"id": "pilates-vezes", "question": "Quantas vezes por semana posso fazer Pilates?", "expected_answer": "De 1 a 5 aulas por semana.", "relevant_ids": ["planos-pilates", "pilates"]}
+{"id": "juntar-cross", "question": "Dá para juntar musculação com cross?", "expected_answer": "Sim, o plano GYM + Cross Training, com 2 ou 3 treinos por semana.", "relevant_ids": ["planos-gym-cross", "atividades"]}
+{"id": "natacao", "question": "Vocês têm aula de natação?", "expected_answer": "Não sei.", "relevant_ids": []}
+{"id": "estacionamento", "question": "O studio tem estacionamento próprio?", "expected_answer": "Não sei.", "relevant_ids": []}
+{"id": "gympass", "question": "Vocês aceitam Gympass?", "expected_answer": "Não sei.", "relevant_ids": []}
+{"id": "chuveiro", "question": "Dá para tomar banho no studio depois do treino?", "expected_answer": "Não sei.", "relevant_ids": []}
+{"id": "idade-minima", "question": "Qual é a idade mínima para treinar no studio?", "expected_answer": "Não sei.", "relevant_ids": []}
+{"id": "fora-do-assunto", "question": "Qual é a capital da França?", "expected_answer": "Não sei.", "relevant_ids": []}

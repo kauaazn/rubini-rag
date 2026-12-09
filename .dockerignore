@@ -1,0 +1,9 @@
+# Fora da imagem: segredos, ambiente local e arquivos gerados.
+.git
+.env
+.env.*
+.venv
+storage
+eval/results
+**/__pycache__
+**/*.egg-info

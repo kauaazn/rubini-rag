@@ -1,0 +1,59 @@
+name: eval
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eval-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  retrieval:
+    name: testes e busca (sem chave)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: constraints.txt
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ hashFiles('src/rubini_rag/config.py') }}
+      - run: pip install torch -c constraints.txt --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+      - run: pip install -e . -c constraints.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python eval/run_eval.py --only retrieval
+
+  generation:
+    name: respostas (usa o Gemini)
+    needs: retrieval
+    # Só no push: pull requests de fora não recebem o segredo, e assim a cota rende.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: constraints.txt
+      - uses: actions/cache@v6
+        with:
+          path: ~/.cache/huggingface
+          key: hf-${{ hashFiles('src/rubini_rag/config.py') }}
+      - run: pip install torch -c constraints.txt --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+      - run: pip install -e . -c constraints.txt
+      - run: python eval/run_eval.py
+        env:
+          # Settings → Secrets and variables → Actions. Sem ele este job falha de propósito.
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

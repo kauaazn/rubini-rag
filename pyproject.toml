@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rubini-rag"
+version = "0.1.0"
+description = "RAG sobre o FAQ do studio Rubini Training, com avaliação automática"
+readme = "README.md"
+requires-python = ">=3.12"
+# As bibliotecas entram na etapa em que são usadas, com a justificativa no README.
+dependencies = [
+    # Etapa 2: o tipo Document e o divisor de texto.
+    # ">=1.9,<2" aceita correções e novidades, mas não uma versão 2, que pode quebrar o código.
+    "langchain-core>=1.9,<2",
+    "langchain-text-splitters>=1.2,<2",
+    # Etapa 3: modelo de embeddings local (sentence-transformers usa o torch) e banco vetorial.
+    "langchain-huggingface>=1.3,<2",
+    "sentence-transformers>=6.3,<7",
+    "langchain-chroma>=1.2,<2",
+    # Etapa 4: radical das palavras em português para o BM25.
+    "snowballstemmer>=3.0,<4",
+    # Etapa 5: acesso ao Gemini.
+    "langchain-google-genai>=4.6,<5",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

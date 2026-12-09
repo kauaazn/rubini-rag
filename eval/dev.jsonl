@@ -1,0 +1,16 @@
+{"id": "d-cref", "question": "Qual o CREF do professor?", "relevant_ids": ["equipe"]}
+{"id": "d-katia", "question": "Quem é a Kátia?", "relevant_ids": ["equipe"]}
+{"id": "d-rubia", "question": "O que é a Rubia?", "relevant_ids": ["contato"]}
+{"id": "d-diamante-2", "question": "Diamante 2", "relevant_ids": ["plano-diamante-2"]}
+{"id": "d-diamante-plus", "question": "Forza Piena Diamante Plus", "relevant_ids": ["plano-diamante-3"]}
+{"id": "d-cross-3x", "question": "Cross Training 3x", "relevant_ids": ["planos-cross", "cross-training"]}
+{"id": "d-14h", "question": "Tem treino às 14h?", "relevant_ids": ["plano-economico", "horario-funcionamento"]}
+{"id": "d-instagram", "question": "Qual o Instagram?", "relevant_ids": ["contato"]}
+{"id": "d-cep", "question": "Me passa o CEP", "relevant_ids": ["endereco"]}
+{"id": "d-ventosa", "question": "Fazem ventosaterapia?", "relevant_ids": ["terapias", "plano-diamante", "plano-diamante-3"]}
+{"id": "d-sabado", "question": "E no fim de semana, funciona?", "relevant_ids": ["horario-funcionamento"]}
+{"id": "d-ficha", "question": "Onde vejo meus exercícios pelo celular?", "relevant_ids": ["aplicativo"]}
+{"id": "d-trocar-horario", "question": "Surgiu um compromisso, quero mudar minha aula para outra hora", "relevant_ids": ["remarcar-cancelar"]}
+{"id": "d-cartao", "question": "Posso parcelar no cartão?", "relevant_ids": ["pagamento-e-contrato"]}
+{"id": "d-filho", "question": "Meu filho de 15 anos pode mandar mensagem para vocês?", "relevant_ids": ["menores"]}
+{"id": "d-lgpd", "question": "Que informações o chat pega de mim?", "relevant_ids": ["dados-coletados"]}

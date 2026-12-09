@@ -1,0 +1,14 @@
+# Nota mínima de cada métrica. Abaixo disso a avaliação sai com erro.
+# Ficam um pouco abaixo do medido em 2026-12-08: toleram cerca de uma pergunta a pior,
+# não mais que isso. Ao melhorar o sistema, suba os limites junto.
+
+[retrieval]  # busca híbrida, 20 perguntas (medido: 0,70 · 0,95 · 0,79)
+"hit@1" = 0.65
+"hit@4" = 0.90
+mrr = 0.75
+
+[generation]  # varia um pouco entre execuções (medido: 0,97 · 0,95 · 0,95 · 1,00)
+faithfulness = 0.90
+answer_relevance = 0.85
+correctness = 0.85
+refusal_accuracy = 0.80  # 6 perguntas: tolera uma invenção, reprova duas

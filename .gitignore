@@ -1,0 +1,24 @@
+# Segredos: nunca vão para o git
+.env
+.env.*
+!.env.example
+
+# Ambiente e cache do Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+
+# Arquivos gerados pelo pipeline (recriáveis)
+storage/
+eval/results/*.json
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
