@@ -194,8 +194,8 @@ A medição é sobre a integridade dos trechos; o efeito de cada corte na busca 
 `run_eval.py` sai com **0** se aprovou, **1** se alguma nota ficou abaixo do limite
 ([`eval/thresholds.toml`](eval/thresholds.toml)) e **2** se não conseguiu avaliar (sem chave, cota ou rede).
 
-O workflow ainda **não rodou no GitHub**, porque o projeto não foi publicado. Os mesmos testes e a avaliação
-da busca foram ensaiados em Linux, dentro do container.
+Na primeira execução no GitHub, em 8 de dezembro de 2026, o job de testes e busca passou em cerca de 2 minutos.
+O job de respostas só passa depois que o segredo é cadastrado no repositório.
 
 ## Limites desta avaliação
 
