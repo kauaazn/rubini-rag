@@ -1,6 +1,6 @@
 {"id": "d-cref", "question": "Qual o CREF do professor?", "relevant_ids": ["equipe"]}
-{"id": "d-katia", "question": "Quem é a Kátia?", "relevant_ids": ["equipe"]}
-{"id": "d-rubia", "question": "O que é a Rubia?", "relevant_ids": ["contato"]}
+{"id": "d-mariana", "question": "Quem é a Mariana?", "relevant_ids": ["equipe"]}
+{"id": "d-lia", "question": "O que é a Lia?", "relevant_ids": ["contato"]}
 {"id": "d-diamante-2", "question": "Diamante 2", "relevant_ids": ["plano-diamante-2"]}
 {"id": "d-diamante-plus", "question": "Forza Piena Diamante Plus", "relevant_ids": ["plano-diamante-3"]}
 {"id": "d-cross-3x", "question": "Cross Training 3x", "relevant_ids": ["planos-cross", "cross-training"]}

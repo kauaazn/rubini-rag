@@ -1,5 +1,6 @@
 """Parâmetros do pipeline. A justificativa de cada um está no README."""
 
+import hashlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -14,8 +15,11 @@ CHUNK_OVERLAP_CHARS = 100
 # Embeddings. A revisão fixa a versão exata do modelo, para o resultado não mudar sozinho.
 EMBEDDING_MODEL = "intfloat/multilingual-e5-small"
 EMBEDDING_REVISION = "614241f622f53c4eeff9890bdc4f31cfecc418b3"
-# Trocar de modelo muda o nome da coleção: vetores de modelos diferentes não se misturam.
-COLLECTION_NAME = f"faq-{EMBEDDING_REVISION[:8]}"
+# Inclui modelo + revisão + esquema de prefixos no nome da coleção para nunca misturar vetores incompatíveis.
+_EMBEDDING_FINGERPRINT = hashlib.sha256(
+    f"{EMBEDDING_MODEL}:{EMBEDDING_REVISION}:e5-prefix".encode()
+).hexdigest()[:8]
+COLLECTION_NAME = f"faq-{_EMBEDDING_FINGERPRINT}"
 
 # Busca
 TOP_K = 4  # trechos entregues ao modelo

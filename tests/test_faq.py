@@ -81,6 +81,10 @@ class ParseFaqTest(unittest.TestCase):
             "linha 3: texto fora de uma pergunta",
         )
 
+    def test_recusa_categoria_ou_pergunta_vazia(self):
+        self.assert_recusa("##    \n", "categoria vazia")
+        self.assert_recusa("## S\n###   \n", "pergunta vazia")
+
 
 class FaqDoProjetoTest(unittest.TestCase):
     def test_o_faq_do_projeto_carrega_sem_erros(self):

@@ -1,19 +1,19 @@
 # FAQ do studio Rubini Training
 
 <!--
-Base de conhecimento do projeto. Fontes: site publicado, política de privacidade publicada
-e textos publicados do chatbot. O que falta confirmar está em docs/faq-validacao.md.
+Base de conhecimento anonimizada para projeto de estudo e portfólio.
+Nomes de profissionais, CREF, endereço exato, telefone e redes sociais são fictícios.
 -->
 
 ## Studio
 
 ### O que é a Rubini Training?
 <!-- id: sobre-o-studio -->
-A Rubini Training é um estúdio de treino personalizado na Savassi, em Belo Horizonte, com turmas reduzidas e acompanhamento próximo do instrutor.
+A Rubini Training é um estúdio de treino personalizado na região centro-sul de Belo Horizonte, com turmas reduzidas e acompanhamento próximo do instrutor.
 
 ### Onde fica o studio?
 <!-- id: endereco -->
-O studio Rubini Training fica na Rua Paraíba, 1317, lojas 6 e 7, bairro Savassi, em Belo Horizonte (MG), CEP 30130-919.
+O studio Rubini Training fica na Avenida Exemplo, 1000, salas 1 e 2, região centro-sul de Belo Horizonte (MG), CEP 30000-000.
 
 ### Qual é o horário de funcionamento do studio?
 <!-- id: horario-funcionamento -->
@@ -21,15 +21,15 @@ O studio funciona de segunda a sexta, das 6h às 20h. Aos sábados, o horário �
 
 ### Em que horário a secretaria atende?
 <!-- id: horario-secretaria -->
-A secretaria atende de segunda a sexta, das 6h às 19h, pelo WhatsApp do studio, (31) 98026-3990.
+A secretaria atende de segunda a sexta, das 6h às 19h, pelo WhatsApp do studio, (31) 90000-0000.
 
 ### Como entro em contato com o studio?
 <!-- id: contato -->
-O contato com o studio pode ser feito pelo WhatsApp (31) 98026-3990, pelo chat do site com a assistente virtual Rubia, pelo Instagram @washingtontraineroficial ou presencialmente.
+O contato com o studio pode ser feito pelo WhatsApp (31) 90000-0000, pelo chat do site com a assistente virtual Lia, pelo Instagram @rubinitraining.demo ou presencialmente.
 
 ### Quem são os professores do studio?
 <!-- id: equipe -->
-A equipe do studio inclui Kátia Bhering, professora e gerente, e Washington Rubini Viglioni, professor e proprietário (CREF 048161-G/MG). Os dois atuam com musculação e Pilates.
+A equipe do studio inclui Mariana Costa, professora e gerente, e Rafael Almeida, professor e proprietário (CREF 000000-G/MG). Os dois atuam com musculação e Pilates.
 
 ### O que diferencia o studio de uma academia convencional?
 <!-- id: diferenciais -->
@@ -47,7 +47,7 @@ Para pedir uma aula experimental, use o chat do site: escolha a atividade, o per
 
 ### Como remarco ou cancelo uma aula?
 <!-- id: remarcar-cancelar -->
-Cancelamentos e trocas de horário de aula são combinados diretamente com a secretaria pelo WhatsApp (31) 98026-3990.
+Cancelamentos e trocas de horário de aula são combinados diretamente com a secretaria pelo WhatsApp (31) 90000-0000.
 
 ### Posso começar sem nunca ter treinado?
 <!-- id: iniciante -->
@@ -87,7 +87,7 @@ Sim. O App Rubini Training traz a ficha de treino, atualizada mensalmente com ba
 
 ### Quanto custam os planos?
 <!-- id: valores -->
-Os valores dos planos e serviços são sob consulta. A equipe envia as opções e os preços pelo WhatsApp (31) 98026-3990.
+Os valores dos planos e serviços são sob consulta. A equipe envia as opções e os preços pelo WhatsApp (31) 90000-0000.
 
 ### Quais são as formas de pagamento, a duração e as regras de cancelamento dos planos?
 <!-- id: pagamento-e-contrato -->
@@ -179,7 +179,7 @@ Contatos sem interação há 12 meses e sem aula marcada são apagados automatic
 
 ### Como peço para excluir meus dados?
 <!-- id: excluir-dados -->
-Para excluir seus dados, envie uma mensagem pelo WhatsApp (31) 98026-3990 informando seu nome e o telefone usado no chat, ou peça presencialmente no estúdio. A exclusão é confirmada em até 15 dias. Nas cópias de segurança, os dados saem em até 30 dias.
+Para excluir seus dados, envie uma mensagem pelo WhatsApp (31) 90000-0000 informando seu nome e o telefone usado no chat, ou peça presencialmente no estúdio. A exclusão é confirmada em até 15 dias. Nas cópias de segurança, os dados saem em até 30 dias.
 
 ### Menores de 18 anos podem usar o chat ou o WhatsApp do studio?
 <!-- id: menores -->

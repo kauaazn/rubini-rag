@@ -8,7 +8,7 @@ from rubini_rag.chunking import chunk_entries
 from rubini_rag.faq import FaqEntry
 from rubini_rag.index import ensure_index
 
-ENDERECO = FaqEntry("endereco", "Studio", "Onde fica o studio?", "Rua Paraíba, na Savassi.")
+ENDERECO = FaqEntry("endereco", "Studio", "Onde fica o studio?", "Avenida Exemplo, região centro-sul.")
 HORARIO = FaqEntry("horario", "Studio", "Que horas abre?", "Abre às seis da manhã.")
 
 
@@ -41,6 +41,19 @@ class EnsureIndexTest(unittest.TestCase):
         nova = FaqEntry("endereco", "Studio", "Onde fica o studio?", "Agora na Rua Nova.")
         store = self.indexar(nova)
         self.assertIn("Rua Nova", store.get()["documents"][0])
+
+    def test_metadado_alterado_atualiza_o_indice(self):
+        chunks_v1 = chunk_entries([ENDERECO])
+        ensure_index(chunks_v1, self.embeddings, self.pasta)
+        chunks_v2 = chunk_entries([ENDERECO])
+        chunks_v2[0].metadata["versao"] = 2
+        store = ensure_index(chunks_v2, self.embeddings, self.pasta)
+        self.assertEqual(store.get(include=["metadatas"])["metadatas"][0]["versao"], 2)
+
+    def test_lista_vazia_limpa_indice_sem_quebrar(self):
+        self.indexar(ENDERECO)
+        store = ensure_index([], self.embeddings, self.pasta)
+        self.assertEqual(self.ids(store), [])
 
     def test_pergunta_removida_sai_do_indice(self):
         self.indexar(ENDERECO, HORARIO)

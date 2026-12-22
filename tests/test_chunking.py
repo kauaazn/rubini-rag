@@ -57,6 +57,10 @@ class ChunkEntriesTest(unittest.TestCase):
         primeiro, segundo = [c.page_content.removeprefix(CABECALHO) for c in dividir_a_longa()][:2]
         self.assertIn(primeiro.split()[-1], segundo.split())
 
+    def test_rejeita_max_chars_menor_que_cabecalho(self):
+        with self.assertRaises(ValueError):
+            chunk_entries([CURTA], max_chars=10, overlap_chars=5)
+
 
 class ChunksDoFaqTest(unittest.TestCase):
     def test_o_faq_inteiro_entra_nos_chunks_dentro_do_limite(self):

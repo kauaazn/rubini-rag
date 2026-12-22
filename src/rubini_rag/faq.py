@@ -43,12 +43,12 @@ def parse_faq(text: str) -> list[FaqEntry]:
 
     entries: list[FaqEntry] = []
     seen_ids: set[str] = set()
-    category = None
-    question = None  # (número da linha, texto)
-    entry_id = None
+    category: str | None = None
+    question: tuple[int, str] | None = None  # (número da linha, texto)
+    entry_id: str | None = None
     body: list[str] = []
 
-    def close_question():
+    def close_question() -> None:
         nonlocal question, entry_id, body
         if question is None:
             return
@@ -58,6 +58,7 @@ def parse_faq(text: str) -> list[FaqEntry]:
         answer = "\n".join(body).strip()
         if not answer:
             raise FaqError(f"linha {number}: pergunta sem resposta: {title}")
+        assert category is not None
         entries.append(FaqEntry(entry_id, category, title, answer))
         question, entry_id, body = None, None, []
 
@@ -67,12 +68,18 @@ def parse_faq(text: str) -> list[FaqEntry]:
 
         if line.startswith("## "):
             close_question()
-            category = line[3:].strip()
+            parsed_category = line[3:].strip()
+            if not parsed_category:
+                raise FaqError(f"linha {number}: categoria vazia")
+            category = parsed_category
         elif line.startswith("### "):
             close_question()
             if category is None:
                 raise FaqError(f"linha {number}: pergunta sem categoria")
-            question = (number, line[4:].strip())
+            parsed_question = line[4:].strip()
+            if not parsed_question:
+                raise FaqError(f"linha {number}: pergunta vazia")
+            question = (number, parsed_question)
         elif id_comment:
             if question is None or entry_id is not None:
                 raise FaqError(f"linha {number}: id fora do lugar (vai logo abaixo da pergunta)")

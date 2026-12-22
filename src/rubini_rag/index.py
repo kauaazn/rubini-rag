@@ -5,6 +5,7 @@ O Chroma guarda a lista de cada chunk e, na consulta, devolve os mais próximos.
 """
 
 from pathlib import Path
+from typing import Any
 
 from chromadb.config import Settings
 from langchain_chroma import Chroma
@@ -34,17 +35,43 @@ def e5_embeddings() -> Embeddings:
         return load(local_only=False)
 
 
+def _snapshot(
+    ids: list[str],
+    documents: list[str],
+    metadatas: list[dict[str, Any] | None],
+) -> dict[str, tuple[str, dict[str, Any]]]:
+    return {
+        doc_id: (text, dict(meta or {}))
+        for doc_id, text, meta in zip(ids, documents, metadatas, strict=True)
+    }
+
+
 def ensure_index(chunks: list[Document], embeddings: Embeddings, directory: Path | str) -> Chroma:
-    """Abre o índice em disco e o refaz se o conteúdo não for mais o dos chunks."""
+    """Abre o índice em disco e o refaz se o conteúdo ou os metadados mudarem."""
     store = Chroma(
         collection_name=COLLECTION_NAME,
         embedding_function=embeddings,
         persist_directory=str(directory),
         collection_metadata={"hnsw:space": "cosine"},
-        client_settings=Settings(anonymized_telemetry=False, is_persistent=True, persist_directory=str(directory)),
+        client_settings=Settings(
+            anonymized_telemetry=False,
+            is_persistent=True,
+            persist_directory=str(directory),
+        ),
     )
-    saved = store.get(include=["documents"])
-    if dict(zip(saved["ids"], saved["documents"])) != {c.id: c.page_content for c in chunks}:
+    saved = store.get(include=["documents", "metadatas"])
+    saved_map = _snapshot(
+        saved["ids"],
+        saved["documents"] or [],
+        saved["metadatas"] or [],
+    )
+    desired_map = {
+        chunk.id: (chunk.page_content, dict(chunk.metadata))
+        for chunk in chunks
+        if chunk.id is not None
+    }
+    if saved_map != desired_map:
         store.reset_collection()
-        store.add_documents(chunks, ids=[c.id for c in chunks])
+        if chunks:
+            store.add_documents(chunks, ids=[str(c.id) for c in chunks])
     return store

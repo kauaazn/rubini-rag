@@ -17,15 +17,25 @@ def chunk_entries(
     max_chars: int = CHUNK_MAX_CHARS,
     overlap_chars: int = CHUNK_OVERLAP_CHARS,
 ) -> list[Document]:
-    chunks = []
+    if overlap_chars < 0:
+        raise ValueError("overlap_chars deve ser maior ou igual a zero.")
+
+    chunks: list[Document] = []
     for entry in entries:
         header = f"{entry.category}\n{entry.question}\n"
+        available = max_chars - len(header)
+        if available <= 0:
+            raise ValueError(
+                f"max_chars ({max_chars}) é menor ou igual ao cabeçalho ({len(header)} chars) "
+                f"da entrada '{entry.id}'."
+            )
+        effective_overlap = min(overlap_chars, available - 1)
 
         # Só a resposta é dividida. O cabeçalho é repetido em cada pedaço,
         # então ele desconta do espaço disponível.
         splitter = RecursiveCharacterTextSplitter(
-            chunk_size=max_chars - len(header),
-            chunk_overlap=overlap_chars,
+            chunk_size=available,
+            chunk_overlap=effective_overlap,
         )
 
         for number, piece in enumerate(splitter.split_text(entry.answer)):

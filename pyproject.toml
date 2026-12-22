@@ -4,14 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rubini-rag"
-version = "0.1.0"
-description = "RAG sobre o FAQ do studio Rubini Training, com avaliação automática"
+version = "0.2.0"
+description = "RAG sobre o FAQ anonimizado do studio Rubini Training, com busca híbrida (E5 + BM25 + RRF) e avaliação automática"
 readme = "README.md"
 requires-python = ">=3.12"
 # As bibliotecas entram na etapa em que são usadas, com a justificativa no README.
 dependencies = [
     # Etapa 2: o tipo Document e o divisor de texto.
-    # ">=1.9,<2" aceita correções e novidades, mas não uma versão 2, que pode quebrar o código.
     "langchain-core>=1.9,<2",
     "langchain-text-splitters>=1.2,<2",
     # Etapa 3: modelo de embeddings local (sentence-transformers usa o torch) e banco vetorial.
@@ -20,9 +19,34 @@ dependencies = [
     "langchain-chroma>=1.2,<2",
     # Etapa 4: radical das palavras em português para o BM25.
     "snowballstemmer>=3.0,<4",
-    # Etapa 5: acesso ao Gemini.
+    # Etapa 5: acesso ao Gemini e carregamento opcional de .env.
     "langchain-google-genai>=4.6,<5",
+    "python-dotenv>=1.0",
 ]
+
+[project.optional-dependencies]
+dev = [
+    "ruff>=0.8",
+    "mypy>=1.13",
+]
+
+[project.scripts]
+rubini-rag = "rubini_rag.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 115
+src = ["src", "eval", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+warn_unused_configs = true
+check_untyped_defs = true
+ignore_missing_imports = true
+mypy_path = "src"

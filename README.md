@@ -4,7 +4,9 @@ Perguntas e respostas sobre o studio **Rubini Training** com RAG (Retrieval-Augm
 o sistema busca os trechos do FAQ que tratam da pergunta e o modelo responde **só com base neles**.
 Quando a informação não está no FAQ, a resposta é "não sei".
 
-Projeto de estudo, separado do site e do chatbot que estão em produção.
+Projeto de estudo, separado do site e do chatbot que estão em produção. Todos os dados identificáveis
+(nomes da equipe, CREF, WhatsApp, endereço exato e redes sociais) foram anonimizados para publicação aberta
+(veja [`docs/faq-validacao.md`](docs/faq-validacao.md)).
 Para entender cada peça, siga o [guia de estudo](docs/estudo.md).
 
 ## Arquitetura
@@ -88,15 +90,16 @@ A imagem tem 3,4 GB: leva o `torch` (versão só de CPU) e o modelo de embedding
 
 ## Resultados da avaliação
 
-Medido em 8 de dezembro de 2026, com `gemini-3.5-flash-lite` gerando e julgando.
+Medido em 22 de dezembro de 2026 sobre o FAQ anonimizado, com `gemini-3.5-flash-lite` gerando e julgando.
+O artefato completo e auditável dessa execução está versionado em [`eval/results/baseline.json`](eval/results/baseline.json).
 
 ### Busca (20 perguntas com resposta no FAQ)
 
 | Busca | hit@1 | hit@4 | MRR |
 |---|---:|---:|---:|
 | Só vetorial | 0,80 | **1,00** | **0,88** |
-| Só BM25 | 0,55 | 0,75 | 0,61 |
-| **Híbrida (em uso)** | 0,70 | 0,95 | 0,79 |
+| Só BM25 | 0,55 | 0,80 | 0,63 |
+| **Híbrida (em uso)** | 0,75 | 0,90 | 0,80 |
 
 - **hit@k:** em quantas perguntas um trecho que responde ficou entre os k primeiros.
 - **MRR:** média de 1/posição do primeiro trecho certo.
@@ -105,12 +108,10 @@ Medido em 8 de dezembro de 2026, com `gemini-3.5-flash-lite` gerando e julgando.
 
 | Métrica | O que mede | Nota | Mínimo |
 |---|---|---:|---:|
-| faithfulness | Do que foi afirmado, quanto está no contexto | 0,95 a 0,97 | 0,90 |
-| answer_relevance | A resposta trata da pergunta | 0,95 | 0,85 |
-| correctness | Concorda com o gabarito | 0,95 | 0,85 |
+| faithfulness | Do que foi afirmado, quanto está no contexto | 0,99 | 0,90 |
+| answer_relevance | A resposta trata da pergunta | 0,90 | 0,85 |
+| correctness | Concorda com o gabarito | 0,90 | 0,85 |
 | refusal_accuracy | Disse "não sei" nas 6 sem resposta | 1,00 | 0,80 |
-
-A faixa em faithfulness vem de duas execuções com o mesmo código.
 
 ### O que a avaliação mostrou
 
@@ -159,7 +160,7 @@ A resposta, que precisa fazer sentido sozinha.
 ```
 
 O `id` não muda quando a pergunta é reescrita. É por ele que a avaliação aponta o trecho certo.
-O que ainda precisa de confirmação do studio está em [`docs/faq-validacao.md`](docs/faq-validacao.md).
+Detalhes de curadoria e anonimização estão em [`docs/faq-validacao.md`](docs/faq-validacao.md).
 
 ## Chunking
 
@@ -186,10 +187,17 @@ A medição é sobre a integridade dos trechos; o efeito de cada corte na busca 
 
 ## CI
 
-[`.github/workflows/eval.yml`](.github/workflows/eval.yml) tem dois jobs a cada push:
+[`.github/workflows/eval.yml`](.github/workflows/eval.yml) tem três jobs a cada push:
 
-1. **testes e busca:** sem chave;
-2. **respostas:** usa o segredo `GEMINI_API_KEY`, e não roda em pull request.
+1. **lint e typecheck:** `ruff` e `mypy`;
+2. **testes e busca:** 64 testes unitários e avaliação de retrieval sem chave, publicando `eval/results/latest.json` como artifact;
+3. **respostas:** usa o segredo `GEMINI_API_KEY` (não roda em PRs nem em forks sem segredo) e publica `eval/results/latest.json`.
+
+Para versionar um baseline reproduzível com metadados (commit SHA, modelos e parâmetros), rode:
+
+```powershell
+python eval/run_eval.py --output eval/results/baseline.json
+```
 
 `run_eval.py` sai com **0** se aprovou, **1** se alguma nota ficou abaixo do limite
 ([`eval/thresholds.toml`](eval/thresholds.toml)) e **2** se não conseguiu avaliar (sem chave, cota ou rede).

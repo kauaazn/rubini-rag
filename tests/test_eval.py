@@ -11,7 +11,6 @@ sys.path.insert(0, str(RAIZ / "eval"))
 import run_eval  # noqa: E402
 from judge import Claim, Verdict, scores  # noqa: E402
 from metrics import failures, hit_at_k, load_dataset, reciprocal_rank, summarize_generation  # noqa: E402
-
 from rubini_rag.faq import load_faq  # noqa: E402
 
 
@@ -103,8 +102,25 @@ class DatasetTest(unittest.TestCase):
 
     def test_todo_id_citado_existe_no_faq(self):
         existentes = {e.id for e in load_faq(RAIZ / "data" / "faq.md")}
-        citados = {r for i in self.itens for r in i["relevant_ids"]}
-        self.assertEqual(citados - existentes, set())
+        for nome in ("dataset.jsonl", "dev.jsonl"):
+            itens = load_dataset(RAIZ / "eval" / nome)
+            citados = {r for i in itens for r in i["relevant_ids"]}
+            self.assertEqual(citados - existentes, set(), nome)
+
+    def test_problem_rows_inclui_baixa_relevancia(self):
+        rows = [
+            {
+                "id": "p1",
+                "answer": "Resposta vaga",
+                "answerable": True,
+                "refused": False,
+                "faithfulness": 1.0,
+                "relevance": 0.5,
+                "correct": True,
+                "reason": "pouco relevante",
+            }
+        ]
+        self.assertEqual(len(run_eval.problem_rows(rows)), 1)
 
 
 if __name__ == "__main__":

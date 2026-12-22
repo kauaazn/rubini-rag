@@ -16,6 +16,7 @@ dist/
 # Arquivos gerados pelo pipeline (recriáveis)
 storage/
 eval/results/*.json
+!eval/results/baseline.json
 
 # Sistema e editores
 .DS_Store

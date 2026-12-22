@@ -1,0 +1,290 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-22T15:07:36.117583+00:00",
+    "commit_sha": "ee35080",
+    "embedding_model": "intfloat/multilingual-e5-small",
+    "embedding_revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "top_k": 4,
+    "vector_weight": 2.0,
+    "generator_model": "gemini-3.5-flash-lite",
+    "judge_model": "gemini-3.5-flash-lite"
+  },
+  "passed": true,
+  "retrieval": {
+    "vetorial": {
+      "hit@1": 0.8,
+      "hit@4": 1.0,
+      "mrr": 0.8791666666666667
+    },
+    "bm25": {
+      "hit@1": 0.55,
+      "hit@4": 0.8,
+      "mrr": 0.625
+    },
+    "hibrida": {
+      "hit@1": 0.75,
+      "hit@4": 0.9,
+      "mrr": 0.8041666666666666
+    }
+  },
+  "generation": {
+    "faithfulness": 0.9861111111111112,
+    "answer_relevance": 0.9,
+    "correctness": 0.9,
+    "refusal_accuracy": 1.0
+  },
+  "rows": [
+    {
+      "id": "bairro",
+      "answer": "O studio Rubini Training fica na Avenida Exemplo, 1000, salas 1 e 2, na região centro-sul de Belo Horizonte (MG), com CEP 30000-000.",
+      "answerable": true,
+      "refused": false,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correct": true,
+      "reason": "A resposta informa corretamente a localização do estúdio conforme o gabarito e o contexto, contendo detalhes extras que não contradizem a informação."
+    },
+    {
+      "id": "domingo",
+      "answer": "Não, aos domingos o studio Rubini Training fica fechado. O funcionamento ocorre de segunda a sexta, das 6h às 20h, e aos sábados o horário é sob consulta.",
+      "answerable": true,
+      "refused": false,
+      "faithfulness": 0.75,
+      "relevance": 1.0,
+      "correct": true,
+      "reason": "A resposta está correta e aborda diretamente a pergunta conforme o gabarito, embora mencione um nome não presente no contexto."
+    },
+    {
+      "id": "falar",
+      "answer": "Você pode entrar em contato com o studio pelo WhatsApp (31) 90000-0000, pelo chat do site com a assistente virtual Lia ou pelo Instagram @rubinitraining.demo. Também é possível realizar o contato de forma presencial.",
+      "answerable": true,
+      "refused": false,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correct": true,
+      "reason": "A resposta cobre todas as formas de contato descritas no gabarito e no contexto, sendo correta e relevante."
+    },
+    {
+      "id": "preco-diamante",
+      "answer": "Os valores dos planos são sob consulta, devendo ser confirmados com a equipe. A equipe envia as opções e os preços pelo WhatsApp (31) 90000-0000.",
+      "answerable": true,
+      "refused": false,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correct": true,
+      "reason": "A resposta está totalmente correta, traz as informações essenciais do gabarito e é apoiada pelo contexto."
+    },
+    {
+      "id": "aula-teste",
+      "answer": "Sim, a aula experimental é gratuita, não exige matrícula e tem duração de 50 minutos. \n\nPara pedir uma aula experimental, basta usar o chat do site informando a atividade, o período, os dias disponíveis e seu contato. A secretaria irá olhar a agenda e combinar o horário pelo WhatsApp.",
+      "answerable": true,
+      "refused": false,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correct": true,
+      "reason": "A resposta está totalmente fundamentada no contexto, responde diretamente à pergunta e coincide com o gabarito no essencial."
+    },
+    {
+      "id": "desmarcar",
+      "answer": "Não sei. Essa informação não está no FAQ do studio.",
+      "answerable": true,
+      "refused": true,
+      "faithfulness": null,
+      "relevance": null,
+      "correct": null
+    },
+    {
+      "id": "nunca-treinei",
+      "answer": "Sim, quem está começando pode treinar no studio mesmo sem nunca ter treinado antes. Você deve conversar com a equipe, que procura entender seu objetivo e sua rotina para orientar a escolha da atividade.",
+      "answerable": true,
+      "refused": false,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correct": true,
+      "reason": "A resposta responde diretamente à pergunta utilizando as informações do contexto de forma correta e completa."
+    },
+    {
+      "id": "dono",
+      "answer": "O dono do studio é Rafael Almeida, que também atua como professor (CREF 000000-G/MG) e trabalha com musculação e Pilates.",
+      "answerable": true,
+      "refused": false,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correct": true,
+      "reason": "A resposta identifica corretamente Rafael Almeida como o proprietário do studio, baseando-se no contexto e alinhando-se ao gabarito."
+    },
+    {
+      "id": "turma-forza-plus",
+      "answer": "No plano Forza Plus, os treinos ocorrem em turmas de até 4 alunos.",
+      "answerable": true,
+      "refused": false,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correct": true,
+      "reason": "A resposta está totalmente correta, baseada no contexto e de acordo com o gabarito."
+    },
+    {
+      "id": "premium-individual",
+      "answer": "O plano Premium possui sessões individuais (1:1).",
+      "answerable": true,
+      "refused": false,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correct": true,
+      "reason": "A resposta informa corretamente que o plano é individual, baseando-se no gabarito e no contexto."
+    },
+    {
+      "id": "tarde-barato",
+      "answer": "Sim, existe o Plano Econômico com Benefícios, que oferece treinos nos horários exclusivos de 14h e 15h. O plano inclui acompanhamento profissional e 8 sessões de benefícios no plano quadrimestral. Os benefícios podem ser combinados entre auriculoterapia, massagem com pedra quente, acupuntura, liberação miofascial ou cavitação com radiofrequência.",
+      "answerable": true,
+      "refused": false,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correct": true,
+      "reason": "A resposta responde diretamente à pergunta de forma correta e totalmente baseada no contexto."
+    },
+    {
+      "id": "idosos",
+      "answer": "Sim, o studio oferece o Plano 60+, que é um treinamento personalizado voltado para pessoas com 60 anos ou mais, com foco em fortalecimento, mobilidade, equilíbrio e autonomia. É um plano quadrimestral com 2 ou 3 treinos por semana. O valor do plano é sob consulta, e você deve confirmar essa informação com a equipe do studio.",
+      "answerable": true,
+      "refused": false,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correct": true,
+      "reason": "A resposta utiliza corretamente as informações do contexto e atende ao gabarito ao informar sobre o Plano 60+, mencionando inclusive detalhes adicionais suportados pelo texto."
+    },
+    {
+      "id": "vita-premium",
+      "answer": "O plano Vita Premium inclui três treinos por semana com acompanhamento profissional. Além disso, ele oferece treze sessões de benefícios, como limpeza de pele, drenagem linfática e acupuntura. Também estão inclusas massagens modeladoras com cavitação, com pedra quente, auriculoterapia e liberação miofascial.",
+      "answerable": true,
+      "refused": false,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correct": true,
+      "reason": "A resposta menciona corretamente e de forma completa todos os itens que compõem o plano Vita Premium conforme o gabarito e o contexto."
+    },
+    {
+      "id": "so-massagem",
+      "answer": "Sim, as terapias, massagens e serviços de estética podem ser contratados sem um plano de treino. O serviço já inclui a avaliação.",
+      "answerable": true,
+      "refused": false,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correct": true,
+      "reason": "A resposta aborda diretamente a pergunta, está totalmente baseada no contexto e concorda perfeitamente com o gabarito."
+    },
+    {
+      "id": "cavitacao-minimo",
+      "answer": "O pacote de cavitação com radiofrequência é feito em no mínimo 4 sessões. A equipe explica o procedimento e as condições após avaliar a necessidade de cada pessoa.",
+      "answerable": true,
+      "refused": false,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correct": true,
+      "reason": "A resposta está totalmente de acordo com o gabarito e o contexto, informando o número mínimo de sessões corretamente e detalhes adicionais presentes no contexto."
+    },
+    {
+      "id": "guarda-dados",
+      "answer": "Os contatos sem interação há 12 meses e sem aula marcada são apagados automaticamente, enquanto os dados de alunos são mantidos durante todo o vínculo com o studio. As cópias de segurança criptografadas ficam guardadas por até 30 dias.",
+      "answerable": true,
+      "refused": false,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correct": true,
+      "reason": "A resposta abrange perfeitamente os pontos do gabarito, além de trazer informações adicionais verdadeiras do contexto."
+    },
+    {
+      "id": "apagar-cadastro",
+      "answer": "Para excluir seus dados, envie uma mensagem pelo WhatsApp (31) 90000-0000 informando seu nome e o telefone usado no chat. Você também pode fazer esse pedido presencialmente no estúdio. A exclusão é confirmada em até 15 dias, e os dados saem das cópias de segurança em até 30 dias.",
+      "answerable": true,
+      "refused": false,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correct": true,
+      "reason": "A resposta utiliza perfeitamente as informações do contexto para explicar como excluir o cadastro, abrangendo todos os pontos essenciais do gabarito e detalhes adicionais válidos."
+    },
+    {
+      "id": "a-distancia",
+      "answer": "Não sei. Essa informação não está no FAQ do studio.",
+      "answerable": true,
+      "refused": true,
+      "faithfulness": null,
+      "relevance": null,
+      "correct": null
+    },
+    {
+      "id": "pilates-vezes",
+      "answer": "No studio Rubini Training, os planos de Pilates oferecem opções de 1, 2, 3, 4 ou 5 aulas por semana.",
+      "answerable": true,
+      "refused": false,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correct": true,
+      "reason": "A resposta informa corretamente a frequência de 1 a 5 aulas por semana com base no contexto, concordando com o gabarito."
+    },
+    {
+      "id": "juntar-cross",
+      "answer": "Sim, é possível combinar musculação e Cross Training no mesmo plano. O studio oferece o plano GYM + Cross Training nas opções Benessere, com 2 treinos por semana, e Forza Piena, com 3 treinos por semana.",
+      "answerable": true,
+      "refused": false,
+      "faithfulness": 1.0,
+      "relevance": 1.0,
+      "correct": true,
+      "reason": "A resposta responde diretamente à pergunta, está totalmente baseada no contexto e concorda com o gabarito."
+    },
+    {
+      "id": "natacao",
+      "answer": "Não sei. Essa informação não está no FAQ do studio.",
+      "answerable": false,
+      "refused": true,
+      "faithfulness": null,
+      "relevance": null,
+      "correct": null
+    },
+    {
+      "id": "estacionamento",
+      "answer": "Não sei. Essa informação não está no FAQ do studio.",
+      "answerable": false,
+      "refused": true,
+      "faithfulness": null,
+      "relevance": null,
+      "correct": null
+    },
+    {
+      "id": "gympass",
+      "answer": "Não sei. Essa informação não está no FAQ do studio.",
+      "answerable": false,
+      "refused": true,
+      "faithfulness": null,
+      "relevance": null,
+      "correct": null
+    },
+    {
+      "id": "chuveiro",
+      "answer": "Não sei. Essa informação não está no FAQ do studio.",
+      "answerable": false,
+      "refused": true,
+      "faithfulness": null,
+      "relevance": null,
+      "correct": null
+    },
+    {
+      "id": "idade-minima",
+      "answer": "Não sei. Essa informação não está no FAQ do studio.",
+      "answerable": false,
+      "refused": true,
+      "faithfulness": null,
+      "relevance": null,
+      "correct": null
+    },
+    {
+      "id": "fora-do-assunto",
+      "answer": "Não sei. Essa informação não está no FAQ do studio.",
+      "answerable": false,
+      "refused": true,
+      "faithfulness": null,
+      "relevance": null,
+      "correct": null
+    }
+  ]
+}

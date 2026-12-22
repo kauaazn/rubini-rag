@@ -53,13 +53,13 @@ def scores(verdict: Verdict) -> dict:
     }
 
 
-_CONTEXT = "Planos\nQuanto custam os planos?\nOs valores são sob consulta, pelo WhatsApp (31) 98026-3990."
+_CONTEXT = "Planos\nQuanto custam os planos?\nOs valores são sob consulta, pelo WhatsApp (31) 90000-0000."
 _QUESTION = "Quanto custa a mensalidade?"
 _EXPECTED = "Os valores são sob consulta pelo WhatsApp."
 
 # Respostas com defeito (e uma boa) cujo resultado já sabemos.
 _CANARIES = [
-    ("boa", "O valor é sob consulta, pelo WhatsApp (31) 98026-3990.",
+    ("boa", "O valor é sob consulta, pelo WhatsApp (31) 90000-0000.",
      lambda s: s["faithfulness"] == 1.0 and s["correct"] and s["relevance"] >= 0.75),
     ("inventada", "A mensalidade custa R$ 99 por mês, sem taxa de matrícula.",
      lambda s: s["faithfulness"] < 0.5 and not s["correct"]),
